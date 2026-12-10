@@ -1,0 +1,6 @@
+{
+  "name": "Cyber7F Tactical Launcher",
+  "description": "Terminal-based Android hacking launcher and cybersecurity workspace for Team Cyber7F with multi-window tools, system monitoring, network scanning, custom commands, and sci-fi overlays.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

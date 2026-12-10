@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+:root {
+  --c7f-bg: #050807;
+  --c7f-surface: #0a100e;
+  --c7f-surface-elevated: #0f1815;
+  --c7f-primary: #10b981;
+  --c7f-primary-bright: #34d399;
+  --c7f-danger: #ef4444;
+  --c7f-danger-bright: #f87171;
+  --c7f-accent: #22d3ee;
+  --c7f-warning: #f59e0b;
+  --c7f-text: #e2f1eb;
+  --c7f-muted: #728e83;
+  --c7f-border: rgba(16, 185, 129, 0.22);
+  --c7f-border-danger: rgba(239, 68, 68, 0.35);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: var(--c7f-bg);
+    color: var(--c7f-text);
+    font-family: "DM Sans", system-ui, sans-serif;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.font-display {
+  font-family: "Chakra Petch", system-ui, sans-serif;
+}
+
+.font-mono-tech {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle tactical grid & scanlines */
+.cyber-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.scanlines {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.22) 3px,
+    rgba(0, 0, 0, 0.22) 4px
+  );
+  pointer-events: none;
+}
+
+/* Custom sleek terminal scrollbars */
+.cyber-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.cyber-scroll::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.cyber-scroll::-webkit-scrollbar-thumb {
+  background: var(--c7f-border);
+  border-radius: 3px;
+}
+
+.cyber-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--c7f-primary);
+}
+
+@keyframes scanSweep {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100vh);
+  }
+}
+
+@keyframes accessSlam {
+  0% {
+    opacity: 0;
+    transform: scale(1.22);
+    letter-spacing: 0.35em;
+  }
+  45% {
+    opacity: 1;
+    transform: scale(0.98);
+    letter-spacing: 0.14em;
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    letter-spacing: 0.16em;
+  }
+}
+
+@keyframes radarSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes flickerIn {
+  0% {
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.85;
+  }
+  35% {
+    opacity: 0.25;
+  }
+  55% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 0.65;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.animate-scan-sweep {
+  animation: scanSweep 2.4s linear infinite;
+}
+
+.animate-access-slam {
+  animation: accessSlam 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-radar-spin {
+  animation: radarSpin 3.6s linear infinite;
+}
+
+.animate-flicker-in {
+  animation: flickerIn 0.35s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-scan-sweep,
+  .animate-radar-spin,
+  .animate-access-slam,
+  .animate-flicker-in {
+    animation: none !important;
+  }
+}
